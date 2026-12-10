@@ -37,6 +37,8 @@ allprojects {
         implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.20.1")
         implementation("org.yaml:snakeyaml:2.5")
 
+        implementation("com.google.guava:guava:33.8.0-jre")
+
         implementation("io.github.classgraph:classgraph:4.8.171")
 
         compileOnly("org.projectlombok:lombok:1.18.40")

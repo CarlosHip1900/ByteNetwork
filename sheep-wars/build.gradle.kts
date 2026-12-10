@@ -32,7 +32,7 @@ tasks.shadowJar {
     archiveVersion.set("")
     archiveBaseName.set("server")
 
-    destinationDirectory.set(file("C:/Devlopment/ByteNetwork/sheep-wars/"));
+    destinationDirectory.set(file("C:/DevServers/ByteNetwork/sheep-wars/"));
 
     from("spawn") {
         into("spawn")

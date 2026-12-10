@@ -4,10 +4,13 @@ import net.kyori.adventure.text.Component;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
 import net.minestom.server.item.ItemStack;
+import net.minestom.server.tag.Tag;
 
 import java.util.UUID;
 
 public abstract class AbstractSheep extends Entity {
+
+    public static final Tag<String> TAG = Tag.String("SheepRegistry");
 
     public AbstractSheep() {
         super(EntityType.SHEEP, UUID.randomUUID());
