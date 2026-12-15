@@ -28,11 +28,6 @@ public class SheepWarPlayerModule extends AbstractPlayerModule<SheepWarPlayerDat
     }
 
     @Override
-    protected String pubSubChannel() {
-        return "data:games:sheep_wars:";
-    }
-
-    @Override
     public AbstractPlayerDatabase<SheepWarPlayerData> getDatabase() {
         return database;
     }

@@ -3,6 +3,7 @@ package com.carloship.craft.sdk.server.player;
 import com.carloship.craft.sdk.server.group.Group;
 import com.carloship.craft.sdk.server.instance.ServerInstance;
 import com.carloship.craft.sdk.server.instance.ServerInstanceMode;
+import com.carloship.craft.sdk.server.player.impl.AbstractPlayer;
 import com.carloship.craft.sdk.server.skin.SkinManager;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,7 +20,7 @@ import static com.carloship.craft.sdk.utils.TextUtils.DMM;
 
 @Getter
 @Setter
-public class BytePlayerCraft extends Player {
+public abstract class BytePlayerCraft extends Player {
 
     private BytePlayerData playerData;
 
@@ -87,4 +88,7 @@ public class BytePlayerCraft extends Player {
     public void sendEmptyMessage() {
         sendMessage("");
     }
+
+    public abstract AbstractPlayer create(BytePlayerCraft player);
+
 }

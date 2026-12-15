@@ -54,13 +54,7 @@ public class ModuleHolder {
 
         resolving.remove(moduleClass);
 
-        SDKModuleInfo info = moduleClass.getAnnotation(SDKModuleInfo.class);
-
-        if (info != null) {
-            log.info("Registered module {} [{}]", moduleClass.getSimpleName(), info.id());
-        } else {
-            log.info("Registered module {}", moduleClass.getSimpleName());
-        }
+        log.info("Registered module {}", moduleClass.getSimpleName());
     }
 
     public void startModules() {

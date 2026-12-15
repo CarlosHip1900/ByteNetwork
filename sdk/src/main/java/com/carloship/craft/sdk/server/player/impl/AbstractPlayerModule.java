@@ -2,29 +2,36 @@ package com.carloship.craft.sdk.server.player.impl;
 
 import com.carloship.craft.sdk.module.ModuleDependencyPacket;
 import com.carloship.craft.sdk.module.SDKModule;
+import com.carloship.craft.sdk.server.player.BytePlayerCraft;
 import com.carloship.craft.sdk.server.player.database.AbstractPlayerDatabase;
+import com.carloship.craft.sdk.server.player.loader.PlayerDataLoaderManager;
 import com.carloship.craft.sdk.server.player.pubsub.AbstractPlayerGenericPubSub;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 @Slf4j
-public abstract class AbstractPlayerModule<E extends AbstractPlayer> implements SDKModule {
+public abstract class AbstractPlayerModule<B extends BytePlayerCraft, E extends AbstractPlayer> implements SDKModule {
 
     private final AbstractPlayerGenericPubSub pubSub;
+    private final Class<B> playerClass;
 
     @Getter
     private final List<Consumer<E>> refreshListeners = new CopyOnWriteArrayList<>();
 
-    public AbstractPlayerModule(ModuleDependencyPacket packet) {
-        this.pubSub = new AbstractPlayerGenericPubSub(packet, pubSubChannel(), this::handlePubSub);
+    public AbstractPlayerModule(Class<B> playerClass, ModuleDependencyPacket packet) {
+        this.pubSub = new AbstractPlayerGenericPubSub(packet, getDatabase().getRedisKey(), this::handlePubSub);
+        this.playerClass = playerClass;
+        preLoadPlayer();
     }
 
     public void cacheEntity(E entity) {
@@ -53,12 +60,12 @@ public abstract class AbstractPlayerModule<E extends AbstractPlayer> implements 
         markDirty(entity);
     }
 
-    public void modifyAndSendFromProxy(E entity, Consumer<E> consumer){
+    public void modifyAndSendFromProxy(E entity, Consumer<E> consumer) {
         modify(entity, consumer);
         publishRefreshProxyToServer(entity.getUuid(), entity.getUsername());
     }
 
-    public void modifyAndSendFromServer(E entity, Consumer<E> consumer){
+    public void modifyAndSendFromServer(E entity, Consumer<E> consumer) {
         modify(entity, consumer);
         publishRefreshServerToProxy(entity.getUuid(), entity.getUsername());
     }
@@ -199,16 +206,43 @@ public abstract class AbstractPlayerModule<E extends AbstractPlayer> implements 
         return pubSub.publishRefreshServerToProxy(uuid, target);
     }
 
-    public CompletableFuture<Long>  publishRefreshProxyToServerAsync(UUID uuid, String target) {
+    public CompletableFuture<Long> publishRefreshProxyToServerAsync(UUID uuid, String target) {
         return pubSub.publishRefreshProxyToServer(uuid, target);
+    }
+
+    @SuppressWarnings("unchecked")
+    public void preLoadPlayer() {
+        PlayerDataLoaderManager.addLoader(bytePlayer -> {
+            B typedPlayer = (B) bytePlayer;
+
+            return getDatabase().fetchOrCreateEntity(
+                            typedPlayer.getUuid(),
+                            creator(typedPlayer)
+                    )
+                    .whenComplete((e, throwable) -> {
+                        if (throwable != null) {
+                            log.error("Ops.. error in {} when pre load player {}", getClass().getSimpleName(), typedPlayer.getUsername(), throwable);
+                            return;
+                        }
+                        onPreLoad(typedPlayer, e);
+                    })
+                    .exceptionally(e -> {
+                        log.error("Ops.. error in {} when pre load player {}", getClass().getSimpleName(), typedPlayer.getUsername(), e);
+                        return null;
+                    });
+        });
+    }
+
+
+    public Supplier<E> creator(BytePlayerCraft playerCraft){
+        return () -> (E) playerCraft.create(playerCraft);
     }
 
     protected void handlePubSub(UUID uuid, String target) {
         refreshEntity(uuid);
     }
 
-    protected abstract String pubSubChannel();
-
     public abstract AbstractPlayerDatabase<E> getDatabase();
 
+    public abstract void onPreLoad(B base, E e);
 }

@@ -8,6 +8,8 @@ import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.RemovalCause;
 import com.mongodb.client.model.Filters;
+import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.Duration;
@@ -41,6 +43,7 @@ public class AbstractPlayerDatabase<E extends AbstractPlayer> {
 
     private final Class<E> pClass;
 
+    @Getter
     private final String redisKey;
 
     public AbstractPlayerDatabase(Class<E> pClass, String collection, String column, String redisKey, ModuleDependencyPacket packet) {
@@ -63,6 +66,10 @@ public class AbstractPlayerDatabase<E extends AbstractPlayer> {
                 }).build();
 
         SAVE_EXECUTOR.scheduleAtFixedRate(this::flushPendingSaves, 5, 5, TimeUnit.SECONDS);
+    }
+
+    public AbstractPlayerDatabase(Class<E> pClass, String column, String redisKey, ModuleDependencyPacket packet) {
+        this(pClass, "byte_network", column, redisKey, packet);
     }
 
     public void cacheEntity(E entity) {

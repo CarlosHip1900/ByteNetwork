@@ -17,7 +17,7 @@ allprojects {
     }
 
     dependencies {
-        implementation("net.minestom:minestom:2026.10.05-26.2")
+        implementation("net.minestom:minestom:2026.12.08a-26.4")
 
         implementation("net.kyori:adventure-text-minimessage:5.1.1")
         implementation("net.kyori:adventure-api:5.1.1")

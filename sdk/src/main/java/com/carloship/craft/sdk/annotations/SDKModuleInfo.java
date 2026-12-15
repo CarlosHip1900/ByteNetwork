@@ -11,10 +11,6 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 public @interface SDKModuleInfo {
 
-    String id();
-
-    String name();
-
     ModulePriority priority() default ModulePriority.NORMAL;
 
     boolean createDefault() default true;

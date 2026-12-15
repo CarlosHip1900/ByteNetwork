@@ -28,6 +28,9 @@ public class SDKServerAPI {
     public static final String RANK_UP_GAME_ID = "rank_up";
     public static final String RANK_UP_SERVER_ID_PREFIX = makeIdPrefix(RANK_UP_GAME_ID);
 
+    public static final String ESCAPE_GAME_ID = "escape_planet";
+    public static final String ESCAPE_SERVER_ID_PREFIX = makeIdPrefix(ESCAPE_GAME_ID);
+
     public static final String MINIGAME_GAME_TYPE_ID = "minigame";
     public static final String PERSISTENT_GAME_TYPE_ID = "persistent";
 

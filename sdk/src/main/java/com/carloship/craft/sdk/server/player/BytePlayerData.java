@@ -66,19 +66,4 @@ public class BytePlayerData extends AbstractPlayer {
         bit = Math.max(0, bit - amount);
     }
 
-
-    public static BytePlayerData create(UUID uuid, String name, boolean account){
-        return new BytePlayerData(
-                uuid,
-                name,
-                0,0,0,
-                Groups.MEMBER.getId(),
-                null, 0,
-                0,
-                null,
-                account,
-                new Leveling(XpCurve.LINEAR),
-                null, null
-        );
-    }
 }

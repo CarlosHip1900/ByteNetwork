@@ -44,6 +44,10 @@ public class Leveling {
         this.xp = Math.max(0, startXp);
     }
 
+    public static Leveling newDefaultMMO() {
+        return new Leveling(XpCurve.MMO);
+    }
+
     public void addLevel() {
         levelUp();
     }

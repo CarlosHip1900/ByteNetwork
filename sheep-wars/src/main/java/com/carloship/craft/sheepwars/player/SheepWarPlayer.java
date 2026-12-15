@@ -2,6 +2,7 @@ package com.carloship.craft.sheepwars.player;
 
 import com.carloship.craft.sdk.server.leveling.Leveling;
 import com.carloship.craft.sdk.server.player.BytePlayerCraft;
+import com.carloship.craft.sdk.server.player.impl.AbstractPlayer;
 import lombok.Getter;
 import lombok.Setter;
 import net.minestom.server.network.player.GameProfile;
@@ -18,6 +19,11 @@ public class SheepWarPlayer extends BytePlayerCraft {
 
     public SheepWarPlayer(PlayerConnection playerConnection, GameProfile gameProfile) {
         super(playerConnection, gameProfile);
+    }
+
+    @Override
+    public AbstractPlayer create(BytePlayerCraft player) {
+        return null;
     }
 
     public Map<String, Long> statsOf(String mode){

@@ -1,5 +1,6 @@
 package com.carloship.craft.sdk.server.player.impl;
 
+import com.carloship.craft.sdk.server.player.BytePlayerCraft;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
