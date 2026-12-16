@@ -1,4 +1,4 @@
-package com.carloship.craft.rpg.utils;
+package com.carloship.craft.sdk.utils;
 
 public interface RPGExpDataInterface {
 
